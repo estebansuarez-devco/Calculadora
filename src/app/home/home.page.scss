@@ -1,0 +1,119 @@
+:host {
+  --calculator-bg: #eef3f7;
+  --number-bg: #e7edf5;
+  --number-color: #315f87;
+  --operator-color: #55754a;
+  --action-color: #55754a;
+}
+
+ion-content {
+  --background: var(--calculator-bg);
+}
+
+ion-toolbar {
+  --background: var(--calculator-bg);
+  --color: #315f87;
+}
+
+ion-title {
+  font-weight: 600;
+}
+
+/* Contenedor general de la calculadora */
+ion-grid {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* Pantalla */
+.display {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  min-height: 18vh;
+  padding: 1rem;
+
+  font-size: clamp(2rem, 7vw, 4rem);
+  font-weight: 500;
+  color: #315f87;
+
+  text-align: right;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+/* Fila de botones */
+ion-row {
+  align-items: center;
+}
+
+/* Cada columna conserva la distribución 4 x fila */
+.col-test {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  aspect-ratio: 1 / 1;
+
+  padding: 0.45rem;
+
+  border-radius: 50%;
+
+  background: var(--number-bg);
+  color: var(--number-color);
+
+  font-size: clamp(1.3rem, 4vw, 2rem);
+  font-weight: 500;
+
+  cursor: pointer;
+
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  transition:
+    transform 0.1s ease,
+    filter 0.1s ease;
+}
+
+/* Efecto al presionar */
+.col-test:active {
+  transform: scale(0.92);
+  filter: brightness(0.92);
+}
+
+/* Botones de operación: cuarta columna */
+.col-test:nth-child(4n) {
+  color: var(--operator-color);
+  font-weight: 600;
+}
+
+/* C */
+.col-test:nth-child(5) {
+  color: #d44747;
+  font-weight: 600;
+}
+
+/* Botón igual */
+.col-test:last-child {
+  background: #82a965;
+  color: white;
+  font-weight: 700;
+}
+
+/* Mejor distribución en pantallas pequeñas */
+@media (max-width: 480px) {
+  ion-grid {
+    padding: 0.5rem;
+  }
+
+  .col-test {
+    padding: 0.3rem;
+  }
+
+  .display {
+    min-height: 16vh;
+  }
+}
