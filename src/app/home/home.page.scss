@@ -6,10 +6,12 @@
   --action-color: #55754a;
 }
 
+/* Fondo */
 ion-content {
   --background: var(--calculator-bg);
 }
 
+/* Barra superior */
 ion-toolbar {
   --background: var(--calculator-bg);
   --color: #315f87;
@@ -19,58 +21,90 @@ ion-title {
   font-weight: 600;
 }
 
-/* Contenedor general de la calculadora */
+/* Contenedor principal */
 ion-grid {
   width: 100%;
   max-width: 700px;
+  height: 100%;
   margin: 0 auto;
-  padding: 1rem;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
 }
 
-/* Pantalla */
+/* =========================
+   PANTALLA
+   ========================= */
+
+.display-row {
+  flex: 0 0 16%;
+  min-height: 0;
+}
+
 .display {
   display: flex;
   align-items: center;
   justify-content: flex-end;
 
-  min-height: 18vh;
-  padding: 1rem;
+  padding: 16px;
 
+  color: #315f87;
   font-size: clamp(2rem, 7vw, 4rem);
   font-weight: 500;
-  color: #315f87;
 
   text-align: right;
+
   overflow-x: auto;
   white-space: nowrap;
 }
 
-/* Fila de botones */
-ion-row {
+/* =========================
+   TECLADO 4 × 6
+   ========================= */
+
+.buttons-row {
+  flex: 1;
+
+  display: grid;
+
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(6, minmax(0, 1fr));
+
+  column-gap: 10px;
+  row-gap: 8px;
+
+  padding: 8px 0;
+
   align-items: center;
+  justify-items: center;
 }
 
-/* Cada columna conserva la distribución 4 x fila */
+/* =========================
+   BOTONES
+   ========================= */
+
 .col-test {
+  width: min(100%, 10vh);
+  aspect-ratio: 1 / 1;
+
   display: flex;
   align-items: center;
   justify-content: center;
 
-  aspect-ratio: 1 / 1;
-
-  padding: 0.45rem;
+  margin: 0;
+  padding: 0;
 
   border-radius: 50%;
 
   background: var(--number-bg);
   color: var(--number-color);
 
-  font-size: clamp(1.3rem, 4vw, 2rem);
+  font-size: clamp(1rem, 4vw, 2rem);
   font-weight: 500;
 
   cursor: pointer;
-
   user-select: none;
+
   -webkit-tap-highlight-color: transparent;
 
   transition:
@@ -78,42 +112,55 @@ ion-row {
     filter 0.1s ease;
 }
 
-/* Efecto al presionar */
+/* Presionar botón */
 .col-test:active {
   transform: scale(0.92);
   filter: brightness(0.92);
 }
 
-/* Botones de operación: cuarta columna */
+/* =========================
+   OPERADORES
+   ========================= */
+
+/* Cuarta columna */
 .col-test:nth-child(4n) {
   color: var(--operator-color);
   font-weight: 600;
 }
 
-/* C */
+/* Botón C */
 .col-test:nth-child(5) {
   color: #d44747;
   font-weight: 600;
 }
 
-/* Botón igual */
+/* Botón = */
 .col-test:last-child {
   background: #82a965;
   color: white;
   font-weight: 700;
 }
 
-/* Mejor distribución en pantallas pequeñas */
+/* =========================
+   PANTALLAS PEQUEÑAS
+   ========================= */
+
 @media (max-width: 480px) {
+
   ion-grid {
-    padding: 0.5rem;
+    padding: 8px;
+  }
+
+  .buttons-row {
+    gap: 8px;
   }
 
   .col-test {
-    padding: 0.3rem;
+    font-size: clamp(1.2rem, 5vw, 1.8rem);
   }
 
   .display {
-    min-height: 16vh;
+    padding: 8px;
+    font-size: clamp(1.8rem, 8vw, 3rem);
   }
 }
